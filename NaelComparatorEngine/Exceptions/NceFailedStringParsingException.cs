@@ -11,9 +11,14 @@ namespace NaelComparatorEngine.Exceptions
 
         public string StringToParse { get; }
 
+        public static string GenerateDefaultMessage(ScalarType scalarType, string valueString)
+        {
+            return $"Failed to parse string value '{valueString}' to scalar type '{scalarType}'.";
+        }
+
         public NceFailedStringParsingException(
             ScalarType targetValueType, 
-            string stringToParse) : base()
+            string stringToParse) : base(GenerateDefaultMessage(targetValueType, stringToParse))
         {
             TargetValueType = targetValueType;
             StringToParse = stringToParse;
